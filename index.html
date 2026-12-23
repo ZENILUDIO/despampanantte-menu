@@ -6,67 +6,92 @@
 <title>Despampanantte Smoke House · Menú</title>
 <meta name="description" content="Menú de Despampanantte Smoke House: comida cubana ahumada en Houston.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#140d09">
+<meta name="theme-color" content="#3a1b0b">
 <link rel="preload" as="image" href="img/logo.webp">
 <style>
   :root{
-    --fondo:#140d09; --tarjeta:#221812; --tarjeta2:#2c2018; --borde:#46331f;
+    --fondo:#8a4a22; --tarjeta:#221812; --tarjeta2:#2c2018; --borde:#46331f;
     --oro:#e6b455; --oro-claro:#f8dc95; --oro-osc:#9c6a1a; --rojo:#c8102e; --azul:#002a8f;
-    --texto:#f7efe3; --suave:#c4b5a0;
+    --texto:#fff6e8; --suave:#d9c8ae;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
   body{margin:0;background:var(--fondo);color:var(--texto);
     font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     padding-bottom:calc(96px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
-  /* Fondo: madera ahumada + humo, hecho solo con CSS (no pesa nada) */
-  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  /* Fondo: madera iluminada por el fuego. Todo CSS + un granito SVG (no pesa nada) */
+  body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
     background:
-      radial-gradient(70% 34% at 12% 0%,rgba(230,180,85,.16),transparent 70%),
-      radial-gradient(60% 30% at 95% 8%,rgba(200,16,46,.14),transparent 70%),
-      radial-gradient(90% 50% at 50% 110%,rgba(0,0,0,.75),transparent 70%),
-      repeating-linear-gradient(92deg,rgba(255,220,170,.035) 0 2px,transparent 2px 7px,rgba(0,0,0,.10) 7px 9px,transparent 9px 23px),
-      repeating-linear-gradient(88deg,transparent 0 61px,rgba(0,0,0,.22) 61px 63px,transparent 63px 140px),
-      linear-gradient(180deg,#22160e,#140d09 45%,#0e0906)}
+      radial-gradient(120% 34% at 50% 104%,rgba(255,120,20,.55),rgba(255,90,10,.18) 45%,transparent 72%),
+      radial-gradient(75% 55% at 50% 42%,rgba(255,196,96,.50),rgba(255,170,70,.16) 55%,transparent 80%),
+      radial-gradient(130% 95% at 50% 45%,transparent 48%,rgba(38,14,4,.62) 82%,rgba(20,7,2,.9) 100%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='900'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.4 .009' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .06 0 0 0 0 .01 .9 .5 0 0 -.42'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E"),
+      repeating-linear-gradient(90deg,transparent 0 148px,rgba(30,10,2,.55) 148px 151px,rgba(255,200,130,.16) 151px 152px),
+      linear-gradient(100deg,#a8572a 0%,#c27a34 22%,#b5612b 41%,#cf8a3c 58%,#a94f27 77%,#bd7230 100%)}
+  /* Humo suave arriba y chispitas de brasa abajo */
+  body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(46% 20% at 22% 9%,rgba(255,244,228,.20),transparent 70%),
+      radial-gradient(52% 24% at 82% 20%,rgba(255,244,228,.13),transparent 72%),
+      radial-gradient(40% 18% at 40% 33%,rgba(255,244,228,.08),transparent 72%),
+      radial-gradient(3px 3px at 12% 93%,#ffd98a,transparent 70%),
+      radial-gradient(2px 2px at 27% 88%,#ffb347,transparent 70%),
+      radial-gradient(3px 3px at 43% 95%,#ff8a2a,transparent 70%),
+      radial-gradient(2px 2px at 58% 86%,#ffd98a,transparent 70%),
+      radial-gradient(3px 3px at 71% 92%,#ffb347,transparent 70%),
+      radial-gradient(2px 2px at 86% 89%,#ff8a2a,transparent 70%),
+      radial-gradient(2px 2px at 93% 96%,#ffd98a,transparent 70%),
+      radial-gradient(2px 2px at 35% 80%,rgba(255,200,120,.8),transparent 70%),
+      radial-gradient(2px 2px at 66% 78%,rgba(255,170,80,.7),transparent 70%);
+    animation:brasas 5s ease-in-out infinite alternate}
+  @keyframes brasas{from{opacity:.7;transform:translateY(0)}to{opacity:1;transform:translateY(-7px)}}
   img{display:block;max-width:100%}
   .ancho{max-width:560px;margin:0 auto;padding:0 14px}
 
   header{text-align:center;padding:18px 14px 6px}
   header img{margin:0 auto;width:min(100%,420px);height:auto;border-radius:10px;
     box-shadow:0 10px 26px rgba(0,0,0,.7),0 0 0 1px rgba(230,180,85,.35)}
-  .lema{margin:12px 0 0;color:var(--oro-claro);font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:1.05rem;text-shadow:0 2px 6px #000}
-  .lugar{margin:2px 0 0;color:var(--suave);font-size:.9rem}
+  .lema{margin:12px 0 0;color:var(--oro-claro);font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:1.05rem;text-shadow:0 1px 2px #000,0 2px 10px #000}
+  .lugar{margin:2px 0 0;color:#fff1d8;font-size:.9rem;font-weight:600;text-shadow:0 1px 3px #000,0 0 10px rgba(0,0,0,.7)}
   .bandera{height:10px;margin:14px auto 0;max-width:532px;position:relative;overflow:hidden;border-radius:3px;
     box-shadow:0 3px 8px rgba(0,0,0,.6);
     background:linear-gradient(to bottom,var(--azul) 0 20%,#fff 20% 40%,var(--azul) 40% 60%,#fff 60% 80%,var(--azul) 80%)}
   .bandera::before{content:"";position:absolute;left:0;top:0;border-style:solid;border-width:5px 0 5px 12px;border-color:transparent transparent transparent var(--rojo)}
   .muestra{display:inline-block;margin:14px 0 0;padding:6px 14px;border:1px solid var(--oro);border-radius:99px;color:var(--oro-claro);
-    font-size:.9rem;font-weight:700;background:rgba(0,0,0,.45)}
+    font-size:.9rem;font-weight:700;background:rgba(24,10,4,.82);box-shadow:0 4px 10px rgba(0,0,0,.5)}
 
-  nav{position:sticky;top:0;z-index:5;background:linear-gradient(#1b120c,#130c08);border-bottom:1px solid var(--borde);margin-top:14px;
-    box-shadow:0 8px 18px rgba(0,0,0,.55)}
-  nav ul{display:flex;gap:8px;list-style:none;margin:0 auto;padding:10px 14px;max-width:560px;overflow-x:auto;scrollbar-width:none}
+  nav{position:sticky;top:0;z-index:5;margin-top:14px;border-bottom:1px solid rgba(20,6,0,.8);
+    background:linear-gradient(#5a2c14,#3a1a0b);box-shadow:inset 0 1px 0 rgba(255,210,150,.25),0 10px 20px rgba(20,6,0,.6)}
+  nav ul{display:flex;gap:10px;list-style:none;margin:0 auto;padding:11px 14px 16px;max-width:560px;overflow-x:auto;scrollbar-width:none}
   nav ul::-webkit-scrollbar{display:none}
-  nav a{display:block;white-space:nowrap;padding:9px 14px;border-radius:99px;border:1px solid var(--borde);
-    color:var(--texto);text-decoration:none;font-weight:600;font-size:.95rem;
-    background:linear-gradient(#33251a,#1f1610);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 2px 4px rgba(0,0,0,.5)}
-  nav a:active{transform:translateY(1px)}
-  nav a.fiesta{border-color:var(--oro);color:var(--oro-claro)}
+  /* Globitos 3D */
+  nav a{position:relative;display:block;white-space:nowrap;padding:9px 16px 10px;border-radius:99px;border:1px solid #1c0b03;
+    color:#fff4e0;text-decoration:none;font-weight:700;font-size:.95rem;text-shadow:0 1px 1px rgba(0,0,0,.8);
+    background:linear-gradient(180deg,#8f5a37 0%,#6a3c20 45%,#3f2011 100%);
+    box-shadow:inset 0 2px 1px rgba(255,225,180,.55),inset 0 -3px 4px rgba(0,0,0,.45),0 4px 0 #1f0d04,0 9px 12px rgba(0,0,0,.6);
+    transition:transform .12s ease,box-shadow .12s ease}
+  nav a::before{content:"";position:absolute;left:12%;right:12%;top:3px;height:38%;border-radius:99px;pointer-events:none;
+    background:linear-gradient(rgba(255,255,255,.42),rgba(255,255,255,0))}
+  nav a:active{transform:translateY(3px);box-shadow:inset 0 2px 1px rgba(255,225,180,.45),inset 0 -2px 3px rgba(0,0,0,.45),0 1px 0 #1f0d04,0 3px 5px rgba(0,0,0,.6)}
+  nav a.fiesta{border-color:#7a5210;color:#ffe7a6}
+  nav a.activo{color:#241403;text-shadow:0 1px 0 rgba(255,255,255,.5);border-color:#7a5210;transform:translateY(-2px);
+    background:linear-gradient(180deg,#fff0b8 0%,#f5cb62 30%,#dba338 65%,#b0751a 100%);
+    box-shadow:inset 0 2px 1px rgba(255,255,255,.85),inset 0 -3px 4px rgba(110,65,5,.55),0 5px 0 #6b450c,0 11px 16px rgba(0,0,0,.65),0 0 18px rgba(255,200,90,.5)}
 
   .buscar{display:block;width:100%;margin:16px 0 0;padding:13px 16px;border-radius:12px;border:1px solid var(--borde);
-    background:#0f0a07;color:var(--texto);font:inherit;box-shadow:inset 0 3px 8px rgba(0,0,0,.7)}
+    background:#1a0f09;color:var(--texto);font:inherit;box-shadow:inset 0 3px 8px rgba(0,0,0,.8),0 1px 0 rgba(255,220,170,.35),0 8px 16px -6px rgba(20,6,0,.7)}
   .buscar::placeholder{color:#8f816f}
-  #nada{display:none;text-align:center;color:var(--suave);padding:30px 0}
+  #nada{display:none;text-align:center;color:#fff1d8;font-weight:600;padding:30px 0;text-shadow:0 1px 3px #000}
 
   section{padding-top:28px;scroll-margin-top:62px}
   h2{margin:0 0 14px;font-family:Georgia,"Times New Roman",serif;font-size:1.65rem;display:flex;align-items:center;gap:10px;
-    color:var(--oro);text-shadow:0 1px 0 #fff3,0 2px 0 #5a3a08,0 5px 10px #000}
-  h2::after{content:"";flex:1;height:2px;background:linear-gradient(to right,var(--rojo),transparent)}
-  .intro{margin:-8px 0 14px;color:var(--suave);font-size:.95rem}
+    color:#ffe7a6;text-shadow:0 1px 0 #3a1c05,0 2px 0 #2a1203,0 3px 8px rgba(0,0,0,.85),0 0 18px rgba(0,0,0,.5)}
+  h2::after{content:"";flex:1;height:3px;border-radius:2px;background:linear-gradient(to right,var(--rojo),rgba(200,16,46,0));box-shadow:0 1px 3px rgba(0,0,0,.6)}
+  .intro{margin:-8px 0 14px;color:#fff1d8;font-size:.95rem;font-weight:600;text-shadow:0 1px 3px #000,0 0 10px rgba(0,0,0,.7)}
 
   /* Tarjetas "levantadas" */
   .plato,.lista{background:linear-gradient(160deg,var(--tarjeta2),var(--tarjeta) 55%);border:1px solid var(--borde);border-radius:16px;
-    box-shadow:inset 0 1px 0 rgba(255,235,200,.13),inset 0 -2px 0 rgba(0,0,0,.45),0 2px 3px rgba(0,0,0,.6),0 14px 28px -6px rgba(0,0,0,.75)}
+    box-shadow:inset 0 1px 0 rgba(255,235,200,.13),inset 0 -2px 0 rgba(0,0,0,.45),0 2px 3px rgba(0,0,0,.7),0 10px 18px -4px rgba(30,10,2,.8),0 26px 40px -10px rgba(20,6,0,.85)}
   .plato{overflow:hidden;margin-bottom:18px;transition:transform .18s ease,box-shadow .18s ease}
   .plato:active{transform:translateY(3px) scale(.985);
     box-shadow:inset 0 1px 0 rgba(255,235,200,.13),0 1px 2px rgba(0,0,0,.6),0 5px 10px -4px rgba(0,0,0,.7)}
@@ -115,10 +140,12 @@
   .btn svg{width:22px;height:22px;flex:none}
   .info .btn{margin-top:14px}
   .fijo{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:14px 14px calc(14px + env(safe-area-inset-bottom));
-    background:linear-gradient(to top,rgba(14,9,6,1) 55%,rgba(14,9,6,0))}
+    background:linear-gradient(to top,rgba(26,9,2,.96) 50%,rgba(26,9,2,0))}
   .fijo .btn{max-width:532px;margin:0 auto;min-height:58px;font-size:1.14rem}
 
-  footer{margin-top:30px;padding:22px 14px 10px;border-top:1px solid var(--borde);text-align:center;color:var(--suave);font-size:.9rem}
+  footer{max-width:532px;margin:34px auto 0;padding:22px 14px 12px;border:1px solid var(--borde);border-radius:16px;text-align:center;color:var(--suave);font-size:.9rem;
+    background:linear-gradient(160deg,var(--tarjeta2),var(--tarjeta) 55%);box-shadow:inset 0 1px 0 rgba(255,235,200,.13),0 10px 18px -4px rgba(30,10,2,.8),0 26px 40px -10px rgba(20,6,0,.85)}
+  @media (max-width:560px){footer{margin-left:14px;margin-right:14px}}
   .qr{display:inline-block;background:#fff;padding:10px;border-radius:12px;margin:10px 0 6px;box-shadow:0 10px 22px rgba(0,0,0,.7)}
   .qr img{width:150px;height:150px}
   footer strong{color:var(--texto)}
@@ -179,6 +206,24 @@
     wa[i].target = "_blank"; wa[i].rel = "noopener";
   }
   document.getElementById("url-menu").textContent = CONFIG.urlMenu.replace(/^https?:\/\//, "").replace(/\/$/, "");
+
+  // Resalta en dorado el botón de la sección que se está viendo
+  var botones = document.querySelectorAll("nav a"), barra = document.querySelector("nav ul"), actual = null, pend = false;
+  function marcar() {
+    pend = false;
+    var cual = botones[0];
+    for (var b = 0; b < botones.length; b++) {
+      var sec = document.getElementById(botones[b].getAttribute("href").slice(1));
+      if (sec && sec.offsetParent !== null && sec.getBoundingClientRect().top <= 140) cual = botones[b];
+    }
+    if (cual === actual) return;
+    if (actual) actual.classList.remove("activo");
+    actual = cual; actual.classList.add("activo");
+    var x = actual.offsetLeft - (barra.clientWidth - actual.offsetWidth) / 2;
+    if (barra.scrollTo) barra.scrollTo({ left: x, behavior: "smooth" }); else barra.scrollLeft = x;
+  }
+  window.addEventListener("scroll", function () { if (!pend) { pend = true; requestAnimationFrame(marcar); } }, { passive: true });
+  marcar();
 
   // Tocar un plato de la lista agranda su foto
   document.addEventListener("click", function (ev) {
